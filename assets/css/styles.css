@@ -1618,7 +1618,7 @@ noscript .site-loader {
 }
 
 .experience-card__bullets li::before {
-  content: "—";
+  content: "•";
   position: absolute;
   left: 0;
   color: var(--accent);
@@ -1919,103 +1919,194 @@ noscript .site-loader {
   }
 }
 
-/* ---------- Classic Vintage Refinement, December 2026 ----------
-   Deep green, burgundy and navy with restrained gold accents.
-   Serif display type uses system serif fonts, so no extra
-   font download is added and performance is preserved. */
-:root {
-  --gold: #C9A227;
-  --gold-soft: #E3C766;
-  --burgundy: #5B2333;
-  --navy: #16283F;
-  --font-display: Georgia, 'Times New Roman', Times, serif;
-}
+/* ---------- Simple Professional Refinement, December 2026 ----------
+   White background, generous white space, clean typography and
+   minimal colour. Classic US big tech portfolio style: simple,
+   calm and not complicated. Dark remains a quiet toggle option. */
+:root,
 :root[data-theme="light"] {
-  --gold: #8A6D1F;
-  --gold-soft: #A8842A;
+  --bg: #FFFFFF;
+  --surface: #FAFAFA;
+  --ink: #111111;
+  --muted: #5F6368;
+  --line: #E5E7EB;
+  --accent: #1A56DB;
+  --accent-strong: #111111;
+  --accent-hover: #333333;
+  --accent-soft: #F3F4F6;
+  --on-accent: #FFFFFF;
+  --font-heading: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --space-lg: 1.75rem;
+  --space-xl: 2.75rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+  --space-4xl: 10rem;
+  --max-width: 68rem;
+  --max-width-narrow: 46rem;
+  --grid-gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  color-scheme: light;
+}
+/* Light is the default, even when the system prefers dark.
+   The visitor can still choose dark with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="dark"]) {
+    --bg: #FFFFFF;
+    --surface: #FAFAFA;
+    --ink: #111111;
+    --muted: #5F6368;
+    --line: #E5E7EB;
+    --accent: #1A56DB;
+    --accent-strong: #111111;
+    --accent-hover: #333333;
+    --accent-soft: #F3F4F6;
+    --on-accent: #FFFFFF;
+    color-scheme: light;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --ink: #F5F5F5;
+  --muted: #A3A3A3;
+  --line: #262626;
+  --accent: #7AA5F8;
+  --accent-strong: #F5F5F5;
+  --accent-hover: #E5E5E5;
+  --accent-soft: #1F1F1F;
+  --on-accent: #111111;
+  color-scheme: dark;
 }
 body {
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -10%, color-mix(in srgb, var(--burgundy) 22%, transparent), transparent 60%),
-    radial-gradient(ellipse 70% 45% at 90% -5%, color-mix(in srgb, var(--navy) 30%, transparent), transparent 60%);
-  background-repeat: no-repeat;
+  background-color: var(--bg);
+  background-image: none;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
 }
-h1, h2, .page-header__title, .hero__title, .project-card__name, .case-section__title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.005em;
+h1, h2, h3, h4, .page-header__title, .hero__title,
+.project-card__name, .case-section__title {
+  font-family: var(--font-heading);
+  font-weight: 650;
+  letter-spacing: -0.03em;
 }
-.hero__eyebrow, .page-header__label {
-  color: var(--gold-soft);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
+.container { padding-inline: clamp(1.5rem, 5vw, 3rem); }
+.section { padding-block: var(--space-3xl); }
+.section + .section { border-top: none; }
 .page-header, .case-hero {
-  border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  padding-block: var(--space-3xl) var(--space-2xl);
+  border-bottom: none;
 }
-.btn--primary {
-  background-color: var(--accent-strong);
-  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+.hero { padding-block: clamp(5rem, 10vw, 9rem) var(--space-3xl); }
+.hero__eyebrow, .page-header__label {
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.12em;
 }
+.hero__intro { max-width: 38rem; }
+.site-header {
+  background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+.site-header__inner { padding-block: 1.25rem; }
+.btn {
+  padding: 0.8em 1.5em;
+  font-weight: 500;
+  border-radius: 999px;
+}
+.btn--primary { border-color: var(--accent-strong); }
+.btn--secondary { background-color: transparent; }
+.btn:hover { transform: none; }
 .tag, .badge {
-  border-color: color-mix(in srgb, var(--gold) 38%, var(--line));
+  background-color: var(--accent-soft);
+  border: none;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.3em 0.75em;
 }
-/* Framed portrait: double gold rule, gentle warm grade.
-   The photograph itself is unchanged. */
+.badge--published { color: var(--ink); }
+.badge--published::before { background-color: #16A34A; }
+/* Portrait: clean, simple, no frame decoration. */
 .hero__photo-wrapper {
-  border: 1px solid color-mix(in srgb, var(--gold) 65%, var(--line));
-  outline: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
-  outline-offset: 6px;
-  border-radius: 2px;
-  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.65);
-}
-.hero__photo {
-  filter: sepia(0.14) saturate(1.04) contrast(1.03);
-}
-/* Project imagery: consistent crop, framed, warm grade that
-   clears on hover and focus so screenshots stay readable. */
-.project-card {
-  border-radius: 2px;
-  border-color: color-mix(in srgb, var(--gold) 28%, var(--line));
-  box-shadow: 0 18px 44px -30px rgba(0, 0, 0, 0.6);
-}
-.project-card:hover, .project-card:focus-within {
-  border-color: color-mix(in srgb, var(--gold) 62%, var(--line));
-}
-.project-card__image-link {
-  border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
-}
-.project-card__image, .screenshot-figure img, .event-photo-frame img {
-  object-fit: cover;
-  filter: sepia(0.10) saturate(1.03) contrast(1.02);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
-}
-.project-card:hover .project-card__image,
-.project-card:focus-within .project-card__image {
-  filter: none;
-}
-.screenshot-figure, .event-photo-frame {
-  border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line));
-  outline: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
-  outline-offset: 5px;
-  border-radius: 2px;
-  overflow: hidden;
+  border: none;
+  outline: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.25);
   background-color: var(--surface);
 }
+.hero__photo-wrapper:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.25);
+}
+.hero__photo { filter: none; }
+/* Cards: white, light border, lots of breathing room. */
+.project-card, .experience-card, .stack-tier, .process-card,
+.decision-item, .education-item, .contact-card, .contact-form,
+.prd-anatomy {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.project-card:hover, .project-card:focus-within,
+.experience-card:hover, .contact-card:hover {
+  transform: none;
+  border-color: #D1D5DB;
+  box-shadow: 0 12px 32px -24px rgba(0, 0, 0, 0.25);
+}
+.project-card__body { padding: 2rem; }
+.project-card__image-link { border-bottom: 1px solid var(--line); }
+.project-card__image, .screenshot-figure img, .event-photo-frame img {
+  filter: none;
+}
+.project-card:hover .project-card__image { transform: none; }
+.screenshot-figure, .event-photo-frame {
+  border: 1px solid var(--line);
+  outline: none;
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+}
 .screenshot-figure figcaption, .event-photo-caption {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--text-xs);
   color: var(--muted);
-  padding: var(--space-sm) var(--space-md);
+  padding: 1rem 1.25rem;
+  background-color: var(--bg);
 }
-.experience-card, .about-block, .stack-tier, .decision-item {
-  border-color: color-mix(in srgb, var(--gold) 24%, var(--line));
+.stack-tech-tag {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
 }
+.stack-tech-tag__mark {
+  color: var(--muted);
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+.teaching-note, .form-notice {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+.cta-band {
+  background-color: var(--surface);
+  border-top: none;
+  border-bottom: none;
+  padding-block: var(--space-3xl);
+}
+.site-footer { padding-block: var(--space-2xl); }
+/* Light default shows the moon icon, dark shows the sun. */
+.theme-toggle__sun { display: none; }
+.theme-toggle__moon { display: block; }
+:root[data-theme="dark"] .theme-toggle__sun { display: block; }
+:root[data-theme="dark"] .theme-toggle__moon { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .project-card, .project-card__image, .hero__photo-wrapper {
     transition: none;
-  }
-  .project-card:hover, .hero__photo-wrapper:hover {
-    transform: none;
   }
 }

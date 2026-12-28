@@ -56,7 +56,7 @@
 
   /* ==========================================================
      2. THEME TOGGLE
-     Dark is the default; remembers the visitor's theme choice.
+     Light is the default; remembers the visitor's theme choice.
      ========================================================== */
   function initTheme() {
     const toggle = document.getElementById('theme-toggle');
@@ -71,7 +71,7 @@
 
     if (!toggle) return;
 
-    const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
 
     toggle.setAttribute(
       'aria-label',
@@ -79,7 +79,7 @@
     );
 
     toggle.addEventListener('click', function () {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
       const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
 
       document.documentElement.setAttribute('data-theme', nextTheme);
