@@ -161,9 +161,9 @@
           <div class="hero__content">
             <span class="hero__eyebrow">Software Developer &amp; Project Manager</span>
             <h1 class="hero__title">Ikedinachi Ogbonne</h1>
-            <p class="hero__positioning">Building dependable digital solutions, leading GroTec, and empowering developer communities.</p>
+            <p class="hero__positioning">Building Rizzbase Escrow and Ulotek, leading GroTec, and empowering developer communities.</p>
             <p class="hero__intro">
-              I am a software developer, project manager, and founder of GroTec, a technology agency delivering digital solutions that help businesses optimize their operations. I also contribute to community growth, user research, and product insights as a Community Success Intern at DukaDesk. Based in Enugu, Nigeria.
+              I am a software developer, project manager, and founder of GroTec. I build Rizzbase Escrow, an open-source Go security gate for AI agents using PostgreSQL, with Paul Adamu of Rizzbase, and Ulotek, a multi-tenant coding school SaaS for Nigerian and African schools. I also contribute to community growth, user research, and product insights as a Community Success Intern at DukaDesk. Based in Enugu, Nigeria.
             </p>
             <div class="hero__cta-row">
               <a href="/work" class="btn btn--primary">View work</a>
@@ -208,11 +208,50 @@
         <div class="page-header" style="border-bottom: none; padding-block: 0 var(--space-xl);">
           <span class="page-header__label">Portfolio</span>
           <h2 class="page-header__title">Selected work</h2>
-          <p class="page-header__intro">Four projects covering media discovery, library systems, transport booking, and interactive canvas tools.</p>
+          <p class="page-header__intro">Six projects, led by Rizzbase Escrow and Ulotek, covering agent security, coding school operations, media discovery, library systems, transport booking, and interactive canvas tools.</p>
         </div>
 
         <div class="projects-grid">
-          <!-- 1. LUMEN -->
+          <article class="project-card reveal">
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <h3 class="project-card__name">Rizzbase Escrow</h3>
+                <span class="badge badge--published">Open source</span>
+              </div>
+              <p class="project-card__desc">Local-first security gate between AI agents and PostgreSQL. Risky actions are simulated, judged by policy, approved exactly, executed once within bounds, and signed into a verifiable receipt chain. Danger bench: 10 of 10 passed with zero false blocks on fake data.</p>
+              <div class="project-card__tags">
+                <span class="tag">Go</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Ed25519</span>
+                <span class="tag">Security engineering</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="/work/rizzbase-escrow" class="btn btn--small btn--primary">Case study</a>
+                <a href="https://github.com/Ikedi-21/rizzbase-escrow" class="btn btn--small btn--secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <h3 class="project-card__name">Ulotek</h3>
+                <span class="badge badge--published">In development</span>
+              </div>
+              <p class="project-card__desc">Multi-tenant coding school SaaS built for Nigerian and African schools: fee installments, bank transfer reconciliation, WhatsApp-first updates, parent progress digest, and public certificate verification. 143 backend tests passing.</p>
+              <div class="project-card__tags">
+                <span class="tag">Django</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">React</span>
+                <span class="tag">Paystack</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="/work/ulotek" class="btn btn--small btn--primary">Case study</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- LUMEN -->
           <article class="project-card reveal">
             <a href="/work/lumen" class="project-card__image-link" aria-label="View LUMEN case study">
               <img
@@ -382,7 +421,7 @@
               </div>
             </div>
             <p class="experience-card__desc">
-              Founder of GroTec, a technology agency focused on building modern digital solutions and helping businesses improve their operational efficiency through technology.
+              Founder of GroTec (grotec.dev), an Enugu-based technology agency and engineering studio. I lead product builds, client delivery, and the GroTec community, where I mentor developers and we learn from each other.
             </p>
             <ul class="experience-card__bullets">
               <li>Directing agency strategy, client engagements, and software delivery from initial discovery through production deployment.</li>
