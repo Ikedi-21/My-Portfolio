@@ -17,21 +17,19 @@
 /* ---------- CSS Custom Properties (Design Tokens) ---------- */
 :root {
   /*
-   * Premium hunter-green palette:
-   * #0B100D base, #121914 surfaces, #4E805A controls,
-   * #84B792 links/highlights, #1B3021 soft green surfaces.
-   * Measured contrast: accent text on base 8.38:1; white on
-   * control green 4.61:1; white on hover green 4.99:1.
+   * Neutral palette only: white, near-black, charcoal and grey.
+   * No blue, green, gold or decorative colour. WhatsApp green is
+   * used only on the WhatsApp button for recognition.
    */
-  --bg: #0B100D;
-  --surface: #121914;
-  --ink: #F0F4F0;
-  --muted: #AAB6AC;
-  --line: #2B352E;
-  --accent: #84B792;
-  --accent-strong: #4E805A;
-  --accent-hover: #4A7A55;
-  --accent-soft: #1B3021;
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --ink: #F5F5F5;
+  --muted: #A3A3A3;
+  --line: #262626;
+  --accent: #F5F5F5;
+  --accent-strong: #F5F5F5;
+  --accent-hover: #E5E5E5;
+  --accent-soft: #1F1F1F;
   --on-accent: #FFFFFF;
 
   /* Typography */
@@ -74,44 +72,44 @@
 /* System dark theme */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B100D;
-    --surface: #121914;
-    --ink: #F0F4F0;
-    --muted: #AAB6AC;
-    --line: #2B352E;
-    --accent: #84B792;
-    --accent-strong: #4E805A;
-    --accent-hover: #4A7A55;
-    --accent-soft: #1B3021;
+    --bg: #0A0A0A;
+    --surface: #141414;
+    --ink: #F5F5F5;
+    --muted: #A3A3A3;
+    --line: #262626;
+    --accent: #F5F5F5;
+    --accent-strong: #F5F5F5;
+    --accent-hover: #E5E5E5;
+    --accent-soft: #1F1F1F;
     --on-accent: #FFFFFF;
   }
 }
 
 /* Manual dark theme toggle */
 :root[data-theme="dark"] {
-  --bg: #0B100D;
-  --surface: #121914;
-  --ink: #F0F4F0;
-  --muted: #AAB6AC;
-  --line: #2B352E;
-  --accent: #84B792;
-  --accent-strong: #4E805A;
-  --accent-hover: #4A7A55;
-  --accent-soft: #1B3021;
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --ink: #F5F5F5;
+  --muted: #A3A3A3;
+  --line: #262626;
+  --accent: #F5F5F5;
+  --accent-strong: #F5F5F5;
+  --accent-hover: #E5E5E5;
+  --accent-soft: #1F1F1F;
   --on-accent: #FFFFFF;
 }
 
 /* Manual light theme toggle */
 :root[data-theme="light"] {
-  --bg: #F6F3EC;
-  --surface: #FBF9F4;
-  --ink: #16140F;
-  --muted: #5E594F;
-  --line: #DDD7CA;
-  --accent: #355E3B;
-  --accent-strong: #355E3B;
-  --accent-hover: #294A30;
-  --accent-soft: #E4EEE6;
+  --bg: #FFFFFF;
+  --surface: #FAFAFA;
+  --ink: #111111;
+  --muted: #5F5F5F;
+  --line: #E5E5E5;
+  --accent: #111111;
+  --accent-strong: #111111;
+  --accent-hover: #333333;
+  --accent-soft: #F4F4F4;
   --on-accent: #FFFFFF;
 }
 
@@ -1711,7 +1709,7 @@ noscript .site-loader {
 }
 
 .form-label .required {
-  color: #C0392B;
+  color: #111111;
   margin-left: 0.2rem;
 }
 
@@ -1734,12 +1732,12 @@ noscript .site-loader {
 }
 
 .form-control.is-invalid {
-  border-color: #C0392B;
+  border-color: #111111;
 }
 
 .form-error {
   font-size: var(--text-xs);
-  color: #C0392B;
+  color: #111111;
   display: none;
   margin-top: 0.25rem;
 }
@@ -1764,8 +1762,8 @@ noscript .site-loader {
 }
 
 .form-status--error {
-  background-color: color-mix(in srgb, #C0392B 12%, transparent);
-  border: 1px solid color-mix(in srgb, #C0392B 35%, transparent);
+  background-color: color-mix(in srgb, #111111 12%, transparent);
+  border: 1px solid color-mix(in srgb, #111111 35%, transparent);
   color: var(--ink);
 }
 
@@ -1921,19 +1919,19 @@ noscript .site-loader {
 
 /* ---------- Simple Professional Refinement, December 2026 ----------
    White background, generous white space, clean typography and
-   minimal colour. Classic US big tech portfolio style: simple,
+   neutral charcoal and grey only, no blue. Classic US big tech style: simple,
    calm and not complicated. Dark remains a quiet toggle option. */
 :root,
 :root[data-theme="light"] {
   --bg: #FFFFFF;
   --surface: #FAFAFA;
   --ink: #111111;
-  --muted: #5F6368;
-  --line: #E5E7EB;
-  --accent: #1A56DB;
+  --muted: #5F5F5F;
+  --line: #E5E5E5;
+  --accent: #111111;
   --accent-strong: #111111;
   --accent-hover: #333333;
-  --accent-soft: #F3F4F6;
+  --accent-soft: #F4F4F4;
   --on-accent: #FFFFFF;
   --font-heading: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -1956,12 +1954,12 @@ noscript .site-loader {
     --bg: #FFFFFF;
     --surface: #FAFAFA;
     --ink: #111111;
-    --muted: #5F6368;
-    --line: #E5E7EB;
-    --accent: #1A56DB;
+    --muted: #5F5F5F;
+    --line: #E5E5E5;
+    --accent: #111111;
     --accent-strong: #111111;
     --accent-hover: #333333;
-    --accent-soft: #F3F4F6;
+    --accent-soft: #F4F4F4;
     --on-accent: #FFFFFF;
     color-scheme: light;
   }
@@ -1972,7 +1970,7 @@ noscript .site-loader {
   --ink: #F5F5F5;
   --muted: #A3A3A3;
   --line: #262626;
-  --accent: #7AA5F8;
+  --accent: #F5F5F5;
   --accent-strong: #F5F5F5;
   --accent-hover: #E5E5E5;
   --accent-soft: #1F1F1F;
@@ -2026,7 +2024,7 @@ h1, h2, h3, h4, .page-header__title, .hero__title,
   padding: 0.3em 0.75em;
 }
 .badge--published { color: var(--ink); }
-.badge--published::before { background-color: #16A34A; }
+.badge--published::before { background-color: #111111; }
 /* Portrait: clean, simple, no frame decoration. */
 .hero__photo-wrapper {
   border: none;
@@ -2053,7 +2051,7 @@ h1, h2, h3, h4, .page-header__title, .hero__title,
 .project-card:hover, .project-card:focus-within,
 .experience-card:hover, .contact-card:hover {
   transform: none;
-  border-color: #D1D5DB;
+  border-color: #CCCCCC;
   box-shadow: 0 12px 32px -24px rgba(0, 0, 0, 0.25);
 }
 .project-card__body { padding: 2rem; }
@@ -2109,4 +2107,46 @@ h1, h2, h3, h4, .page-header__title, .hero__title,
   .project-card, .project-card__image, .hero__photo-wrapper {
     transition: none;
   }
+}
+
+/* ---------- Social links, contact icons, WhatsApp, December 2026 ----------
+   Monochrome charcoal icons with text labels and handles.
+   WhatsApp green appears only on the WhatsApp button. */
+.hero__social-links { flex-wrap: wrap; gap: var(--space-sm); }
+.social-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.9rem; min-height: 44px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--ink); background-color: var(--bg);
+  font-size: var(--text-sm); font-weight: 500; text-decoration: none;
+}
+.social-link svg { width: 18px; height: 18px; flex: none; color: var(--ink); }
+.social-link:hover { border-color: var(--ink); opacity: 1; }
+.social-handle { color: var(--muted); font-weight: 400; }
+.site-footer__links { flex-wrap: wrap; justify-content: flex-end; gap: var(--space-md); }
+.site-footer__link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
+.site-footer__link svg { width: 16px; height: 16px; flex: none; }
+.contact-card { gap: var(--space-md); justify-content: flex-start; }
+.contact-card__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex: none;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--ink);
+}
+.contact-card__icon svg { width: 20px; height: 20px; }
+.contact-card__arrow { margin-left: auto; flex: none; }
+.contact-card__value { overflow-wrap: anywhere; }
+.whatsapp-float {
+  position: fixed; right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 900;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 52px; padding: 0.8rem 1.1rem; border-radius: 999px;
+  background-color: #25D366; color: #FFFFFF;
+  font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.35);
+}
+.whatsapp-float svg { width: 22px; height: 22px; flex: none; }
+.whatsapp-float:hover { opacity: 1; background-color: #1EBE5B; }
+@media (max-width: 40rem) {
+  .site-footer__links { justify-content: flex-start; }
+  .social-link { padding: 0.5rem 0.75rem; }
 }
